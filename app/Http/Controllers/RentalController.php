@@ -7,6 +7,8 @@ use App\Models\Gear;
 use App\Models\Rental;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
 
 class RentalController extends Controller
@@ -174,5 +176,32 @@ class RentalController extends Controller
 
         return redirect()->route('rentals.index')
             ->with('success', 'Transaksi penyewaan berhasil dihapus.');
+    }
+
+    public function report(Request $request)
+    {
+        $baseUrl = config('services.internal_api.base_url');
+        $page = $request->query('page', 1);
+        $rentals = [];
+        $meta = null;
+        $errorMessage = null;
+
+        try {
+            $response = Http::timeout(5)->acceptJson()->get("{$baseUrl}/api/rentals", [
+                'page' => $page,
+            ]);
+
+            if ($response->successful()) {
+                $json = $response->json();
+                $rentals = $json['data'] ?? [];
+                $meta = $json['meta'] ?? null;
+            } else {
+                $errorMessage = 'Gagal mengambil laporan transaksi dari API.';
+            }
+        } catch (ConnectionException $e) {
+            $errorMessage = 'Server API internal tidak dapat dijangkau. Pastikan server port 8011 berjalan.';
+        }
+
+        return view('rentals.report', compact('rentals', 'meta', 'errorMessage'));
     }
 }
