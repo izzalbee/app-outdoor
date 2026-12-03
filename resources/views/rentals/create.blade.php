@@ -22,10 +22,6 @@
             @error('customer_id') <div class="error">{{ $message }}</div> @enderror
         </div>
 
-        <p style="margin-top: 10px; color: #4b5563;">
-            <em>Petugas pencatat: <strong>{{ auth()->user()->name ?? 'Petugas' }}</strong> (otomatis dari akun login).</em>
-        </p>
-
         <div class="form-group">
             <label for="tanggal_sewa">Tanggal Sewa</label>
             <input type="date" name="tanggal_sewa" id="tanggal_sewa" value="{{ old('tanggal_sewa', date('Y-m-d')) }}">

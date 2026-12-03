@@ -4,7 +4,6 @@
 
 @section('content')
     <h1>Laporan Transaksi Penyewaan</h1>
-    <p>Data laporan ini dikonsumsi langsung dari endpoint <code>GET /api/rentals</code>.</p>
 
     @if ($errorMessage)
         <div class="alert-error">{{ $errorMessage }}</div>

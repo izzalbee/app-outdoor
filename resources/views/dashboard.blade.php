@@ -4,7 +4,6 @@
 
 @section('content')
     <h1>Dashboard Sistem Penyewaan Alat Outdoor</h1>
-    <p>Ringkasan data operasional diambil secara real-time melalui REST API internal.</p>
 
     @if ($errorMessage)
         <div class="alert-error">{{ $errorMessage }}</div>
